@@ -100,18 +100,18 @@ export default function Organizer() {
           <h2>Crear evento</h2>
           <form onSubmit={create}>
             {[
-              ["nombre", "Nombre"],
-              ["fecha", "Fecha"],
-              ["lugar", "Lugar"],
-              ["imagen", "URL de imagen"],
-              ["descripcion", "Descripción"],
-            ].map(([k, label]) => (
+              ["nombre", "Nombre", form.nombre],
+              ["fecha", "Fecha", form.fecha],
+              ["lugar", "Lugar", form.lugar],
+              ["imagen", "URL de imagen", form.imagen],
+              ["descripcion", "Descripción", form.descripcion],
+            ].map(([k, label, value]) => (
               <label key={k}>
                 {label}
                 <input
                   required={["nombre", "fecha", "lugar"].includes(k)}
                   type={k === "fecha" ? "datetime-local" : "text"}
-                  value={form[k]}
+                  value={value}
                   onChange={(e) => setForm({ ...form, [k]: e.target.value })}
                 />
               </label>
@@ -140,10 +140,10 @@ export default function Organizer() {
               </select>
             </label>
             {[
-              ["nombre", "Nombre"],
-              ["precio", "Precio (Bs)"],
-              ["cupo_total", "Cupo total"],
-            ].map(([k, label]) => (
+              ["nombre", "Nombre", sector.nombre],
+              ["precio", "Precio (Bs)", sector.precio],
+              ["cupo_total", "Cupo total", sector.cupo_total],
+            ].map(([k, label, value]) => (
               <label key={k}>
                 {label}
                 <input
@@ -151,7 +151,7 @@ export default function Organizer() {
                   type={k === "nombre" ? "text" : "number"}
                   min={k === "nombre" ? undefined : 0}
                   step={k === "precio" ? "0.01" : "1"}
-                  value={sector[k]}
+                  value={value}
                   onChange={(e) =>
                     setSector({ ...sector, [k]: e.target.value })
                   }

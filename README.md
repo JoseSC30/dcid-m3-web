@@ -26,8 +26,13 @@ guardar incluso si fallan las pruebas, siempre que se haya generado y no se
 cancele la ejecución. Los artefactos se conservan hasta 7 días, sujeto a las
 políticas del repositorio.
 
-La prueba actual comprueba un componente, no toda la web ni las API. El
+Las pruebas actuales comprueban componentes, no toda la web ni las API. El
 pipeline no publica imágenes ni despliega la aplicación.
+
+La imagen usa Nginx sin privilegios y actualiza paquetes Alpine durante la
+construcción. El pipeline descarga las versiones actuales de las imágenes base.
+Grype puede seguir fallando por vulnerabilidades sin parche o nuevas; no se
+desactiva el análisis para obtener CI verde.
 
 Para activar el workflow, hacé commit y push de los cambios en este repositorio.
 En GitHub entrá en **Actions > CI**, elegí una ejecución y su job para ver los

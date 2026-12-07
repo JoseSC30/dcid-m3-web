@@ -82,7 +82,7 @@ jobs:
           dockerfile: Dockerfile
           failure-threshold: style
       - name: Construir imagen
-        run: docker build --tag servicio-ci:local .
+        run: docker build --pull --tag servicio-ci:local .
       - name: Comprobar inicio del contenedor
         run: |
           id=$(docker run -d --rm -p 127.0.0.1::8080 servicio-ci:local)
