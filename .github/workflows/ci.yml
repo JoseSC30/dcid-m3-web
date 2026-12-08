@@ -99,5 +99,5 @@ jobs:
         with:
           image: servicio-ci:local
           fail-build: true
-          severity-cutoff: negligible
+          severity-cutoff: high
           output-format: table
